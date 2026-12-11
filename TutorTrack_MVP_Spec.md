@@ -39,7 +39,7 @@ Một tài khoản tương ứng một gia sư. Không có quản trị viên, p
 | Mã | Tiêu chí đo được |
 | --- | --- |
 | G-01 | Thực hiện được toàn bộ luồng chính bằng dữ liệu trong Room, không cần mạng |
-| G-02 | Tiền học đúng bằng số buổi có mặt × đơn giá cố định của lớp; không tính buổi vắng/chưa điểm danh |
+| G-02 | Tổng học phí bằng tổng đơn giá của từng buổi có mặt, lấy giá có hiệu lực lúc buổi bắt đầu. Buổi vắng, chưa điểm danh hoặc đã hủy không tính tiền |
 | G-03 | Một kỳ nhận được ít nhất 2 lần thanh toán và hiển thị đúng tổng/đã thu/còn thiếu |
 | G-04 | Chốt một học sinh/lớp/tháng không khóa học sinh khác, lớp khác hoặc tháng khác |
 | G-05 | Không thể sửa dữ liệu tài chính đã chốt qua UI hoặc lời gọi repository/service thông thường |
@@ -54,7 +54,7 @@ Giữ nguyên các loại trừ trong đề xuất: Google Login/Firebase/xác t
 Để hoàn thành trong một tuần, MVP cũng không làm:
 
 - Quên/đổi mật khẩu, xác minh email, chỉnh sửa hoặc xóa tài khoản.
-- Đổi đơn giá sau khi tạo lớp; học bổng, giảm giá, học phí theo gói hoặc theo từng học sinh.
+- Đặt giá có hiệu lực lùi ngày hoặc hẹn giờ đổi giá, sửa/xóa lịch sử giá; học bổng, giảm giá, học phí theo gói hoặc theo từng học sinh.
 - Mở khóa kỳ đã chốt; sửa/xóa giao dịch thanh toán đã ghi nhận.
 - Học sinh nghỉ rồi quay lại cùng lớp; quản lý nhiều đợt nhập học trong một lớp.
 - Chỉnh ngày tham gia/ngừng học về quá khứ; thêm/sửa buổi quá khứ bằng UI.
@@ -71,7 +71,7 @@ Các quyết định dưới đây bổ sung chỗ chưa rõ trong mô tả gố
 | Mã | Quyết định đề xuất | Lý do / hệ quả |
 | --- | --- | --- |
 | A-01 | Một người đã biết Kotlin/Compose/Room, làm khoảng 6–8 giờ/ngày trong 7 ngày | Nếu còn phải học nền tảng, lịch này có rủi ro cao |
-| A-02 | Tiền tệ VND, lưu số nguyên `Long`; đơn giá > 0 và không sửa sau khi tạo lớp | Tránh số thập phân và thay đổi tiền của lịch sử |
+| A-02 | Tiền VND lưu bằng `Long`. Đơn giá > 0. Giá đầu có hiệu lực từ lúc tạo lớp, giá mới có hiệu lực từ lúc xác nhận đổi giá thành công | Một kỳ có thể có nhiều mức giá. Giá của buổi đã bắt đầu được giữ lại kể cả khi điểm danh bù |
 | A-03 | “Ngừng học” áp dụng cho quan hệ học sinh–lớp, không vô hiệu hóa hồ sơ học sinh toàn cục | Học sinh vẫn có thể học lớp khác |
 | A-04 | Tuần từ thứ Hai đến Chủ nhật; múi giờ nghiệp vụ cố định `Asia/Ho_Chi_Minh` | Kỳ học phí và thông báo cùng sử dụng một cách xác định ngày |
 | A-05 | “Buổi đã diễn ra” được hiểu là buổi đã đến giờ bắt đầu | Từ thời điểm đó không sửa ngày/giờ/hủy buổi; vẫn có thể điểm danh bù nếu kỳ chưa chốt |
@@ -89,7 +89,7 @@ Các quyết định dưới đây bổ sung chỗ chưa rõ trong mô tả gố
 | Mã | Nhu cầu | Kết quả quan sát được |
 | --- | --- | --- |
 | US-01 | Là gia sư, tôi muốn có tài khoản riêng trên điện thoại dùng chung | Đăng nhập A/B cho hai bộ dữ liệu tách biệt |
-| US-02 | Tôi muốn tạo lớp có đơn giá và lịch mẫu | Lớp xuất hiện cùng các buổi học cụ thể |
+| US-02 | Tôi muốn tạo lớp có đơn giá và lịch mẫu, sau đó có thể điều chỉnh giá | Lớp có các buổi cụ thể. Các buổi bắt đầu từ lúc đổi dùng giá mới, các buổi bắt đầu trước đó giữ giá cũ |
 | US-03 | Tôi muốn dùng một hồ sơ học sinh ở nhiều lớp | Không phải nhập lại phụ huynh; mỗi lớp có lịch sử và học phí riêng |
 | US-04 | Tôi muốn đổi lịch tuần này hoặc từ tuần này trở đi | Phạm vi được xác nhận; buổi đã bắt đầu được giữ nguyên |
 | US-05 | Tôi muốn đánh dấu có mặt/vắng mặt | Học phí chưa chốt thay đổi đúng sau khi lưu |
@@ -134,7 +134,7 @@ Các quyết định dưới đây bổ sung chỗ chưa rõ trong mô tả gố
 4. Tách các thao tác có quy tắc thành `ScheduleService`, `AttendanceService`, `BillingService`; không đặt công thức tiền trong Composable.
 5. Thêm kiểm tra `currentUserId` dùng chung và kết quả lỗi nghiệp vụ.
 
-**Hoàn thành khi:** Lưu/đọc được dữ liệu thật; khởi động lại còn dữ liệu; service từ chối truy cập ID của tài khoản khác. Test T-01, T-02, T-23.
+**Hoàn thành khi:** Lưu/đọc được dữ liệu thật, khởi động lại còn dữ liệu và service từ chối ID của tài khoản khác. Kiểm phần Room/service của T-02 và các đường đã có của T-23 ở M0. Kiểm T-01 ở M1 sau khi có đăng nhập và đăng xuất. Chạy phần UI của T-02 ở M2.02.
 
 ### 8.2. M1 — Tài khoản nội bộ
 
@@ -158,7 +158,7 @@ Các quyết định dưới đây bổ sung chỗ chưa rõ trong mô tả gố
 3. Lưu `currentUserId` bằng Preferences DataStore; màn hình khởi động chọn Login hoặc Trang chủ.
 4. Kiểm tra lại chủ sở hữu khi mở từ notification hoặc quay lại ứng dụng.
 
-**Hoàn thành khi:** A đăng ký/đăng nhập/đăng xuất được, B không thấy dữ liệu A, nút Back không quay về dữ liệu đã đăng xuất. Test T-01–T-03.
+**Hoàn thành khi:** A đăng ký/đăng nhập/đăng xuất được, B không thấy dữ liệu A, nút Back không quay về dữ liệu đã đăng xuất. Test T-01 và T-03. Kiểm lại cách ly bằng lớp thật ở M2.02 và hủy job theo T-25 ở M6.03.
 
 ### 8.3. M2 — Lớp học, học sinh và tham gia lớp
 
@@ -167,14 +167,15 @@ Các quyết định dưới đây bổ sung chỗ chưa rõ trong mô tả gố
 
 | Mã | Yêu cầu |
 | --- | --- |
-| FR-02.1 | Tạo lớp gồm tên, môn, đơn giá/học sinh/buổi, mô tả tùy chọn và ít nhất một khung lịch tuần; lưu cả lớp và lịch mẫu trong một transaction |
-| FR-02.2 | Tên lớp/môn sau trim không được rỗng; đơn giá là số nguyên VND > 0; không cho sửa đơn giá sau tạo |
+| FR-02.1 | Tạo lớp gồm tên, môn, đơn giá ban đầu/học sinh/buổi, mô tả tùy chọn và ít nhất một khung lịch tuần. Lưu lớp, lịch mẫu và bản ghi giá đầu tiên trong một transaction |
+| FR-02.2 | Tên lớp/môn sau trim không được rỗng. Đơn giá ban đầu và đơn giá mới là số nguyên VND > 0 trong giới hạn `Long` |
 | FR-02.3 | Danh sách mặc định hiện lớp đang hoạt động; có bộ lọc để xem lớp ngừng hoạt động; có thể sửa tên/môn/mô tả |
 | FR-02.4 | Hồ sơ học sinh có họ tên bắt buộc; ngày sinh, số học sinh, tên/số phụ huynh và ghi chú tùy chọn; sửa hồ sơ dùng chung cập nhật ở mọi lớp |
 | FR-02.5 | Khi thêm vào lớp, có hai lựa chọn: tạo hồ sơ mới hoặc chọn hồ sơ hiện có của tài khoản; thao tác tạo mới và tham gia lớp phải cùng thành công hoặc cùng thất bại |
 | FR-02.6 | Một hồ sơ có thể ở nhiều lớp; không cho thêm trùng cùng học sinh vào cùng lớp; trùng tên không mặc nhiên là trùng hồ sơ |
 | FR-02.7 | Ngừng học chỉ kết thúc quan hệ với lớp đang chọn tại thời điểm xác nhận; không xóa hồ sơ, attendance, kỳ học phí hoặc khoản thu |
 | FR-02.8 | Ngừng hoạt động lớp cần xác nhận; ngừng sinh lịch và hủy các buổi chưa bắt đầu, giữ nguyên lịch sử, điểm danh bù, công nợ, thanh toán và SMS |
+| FR-02.9 | Gia sư được đổi đơn giá của lớp đang hoạt động thuộc tài khoản hiện tại. Sau khi xác nhận, ghi thêm mốc giá sau khi kiểm thời điểm trong transaction. Buổi bắt đầu từ mốc hợp lệ dùng giá mới, kể cả buổi đã sinh lịch trước. Buổi bắt đầu trước mốc giữ giá lúc bắt đầu. Từ chối lần đổi giá nếu mốc đề xuất chạm một buổi cùng lớp đã có điểm danh |
 
 **Quy tắc học sinh tham gia:**
 
@@ -192,8 +193,9 @@ Các quyết định dưới đây bổ sung chỗ chưa rõ trong mô tả gố
 2. Làm form hồ sơ và picker chọn học sinh hiện có; picker cho phép tìm theo tên.
 3. Tạo quan hệ Enrollment và ngăn thêm trùng ở cả service lẫn ràng buộc DB.
 4. Làm Ngừng học, Ngừng hoạt động lớp và bộ lọc lịch sử.
+5. Làm thao tác Đổi đơn giá riêng ở chi tiết lớp, hiển thị giá đang áp dụng và giải thích giá mới áp dụng từ lúc xác nhận. Trong transaction, kiểm phiên, owner, trạng thái lớp và lấy mốc đề xuất từ clock. Mốc mới phải sau mốc giá cuối và sau `startAt` của mọi buổi cùng owner và lớp đã có dòng điểm danh được lưu, kể cả dòng Vắng mặt. Khi mốc không đạt, giữ dữ liệu cũ và báo “Vui lòng kiểm tra ngày giờ trên điện thoại rồi thử lại.” Buổi chỉ có trong lịch vẫn nhận giá mới khi bắt đầu từ mốc hợp lệ. Phép kiểm offline dựa trên dữ liệu đã ghi nhận trên thiết bị.
 
-**Hoàn thành khi:** Dùng cùng An ở hai lớp được; ngừng ở lớp A không ảnh hưởng B; lịch sử vẫn xem được. Test T-04–T-06, T-24.
+**Hoàn thành khi:** Dùng cùng An ở hai lớp được, ngừng ở lớp A giữ nguyên lớp B và lịch sử vẫn xem được. Đổi giá ghi thêm được mốc đúng thời điểm và bảo toàn các mốc cũ. Test T-04–T-06, T-24 và phần tạo/đổi giá của T-27.
 
 ### 8.4. M3 — Lịch mẫu và buổi học theo tuần
 
@@ -276,25 +278,27 @@ Không cần lưu một cờ “đã điểm danh” độc lập có thể lệ
 Một kỳ duy nhất được xác định bằng **tài khoản + Enrollment (học sinh/lớp) + tháng `YYYY-MM`**. Tháng lấy từ ngày bắt đầu của buổi theo múi giờ nghiệp vụ, không lấy ngày lưu điểm danh hoặc ngày nhận tiền.
 
 ```text
-Số buổi tính tiền = số Attendance PRESENT của học sinh trong lớp và tháng,
-                   chỉ gồm Session không bị hủy.
-Tổng học phí      = số buổi tính tiền × đơn giá cố định của lớp.
+Buổi tính tiền    = Session không hủy có Attendance PRESENT của kỳ.
+Giá của một buổi  = giá của lớp tại mốc gần nhất sao cho effectiveFrom <= Session.startAt.
+Tổng học phí      = tổng giá của từng buổi tính tiền.
 Đã thanh toán    = tổng Payment của đúng kỳ.
 Còn thiếu        = tổng học phí − đã thanh toán.
 ```
 
 Kỳ chưa chốt hiển thị “Tạm tính theo điểm danh đã lưu”. Buổi chưa điểm danh không tính tiền nhưng phải hiển thị số buổi còn thiếu điểm danh để không hiểu nhầm công nợ là số cuối cùng.
 
+Ngày ghi điểm danh, ngày sinh lịch và ngày thu tiền không quyết định giá buổi. `startAt` đúng bằng mốc đổi dùng giá mới. Mỗi lớp bắt đầu có giá hợp lệ từ `createdAt`. Nếu truy vấn một buổi phải tính tiền nhưng thiếu mốc giá có hiệu lực, trả lỗi dữ liệu và dừng thao tác tài chính liên quan.
+
 | Mã | Yêu cầu |
 | --- | --- |
 | FR-05.1 | Danh sách học phí lọc theo lớp và tháng, gồm tên học sinh, số buổi có mặt, tổng học phí, đã thanh toán, còn thiếu, trạng thái |
-| FR-05.2 | Kỳ chưa chốt tính từ attendance hiện có; không có chức năng nhập đè tổng tiền hoặc số buổi |
+| FR-05.2 | Kỳ chưa chốt tính từ attendance hiện có và đơn giá có hiệu lực lúc mỗi buổi bắt đầu. Tổng và số buổi được tính từ dữ liệu, chỉ xem trên giao diện |
 | FR-05.3 | Hiện cả học sinh đã ngừng học nếu tháng có buổi thuộc thời gian tham gia hoặc có kỳ/khoản thu đã lưu |
 | FR-05.4 | Ghi nhận nhiều Payment cho cùng kỳ; mỗi khoản có số tiền nguyên > 0, thời điểm ghi nhận tự động, ghi chú tùy chọn |
 | FR-05.5 | Từ chối khoản thu vượt số còn thiếu, kỳ đã chốt, hoặc request không thuộc tài khoản; lưu lặp cùng mã thao tác không tạo khoản thu thứ hai |
 | FR-05.6 | Thu đủ chỉ đổi trạng thái tiền thành “Đã thu đủ”, chưa tự chốt |
 | FR-05.7 | Chốt chỉ khi đủ toàn bộ điều kiện dưới đây và sau hộp thoại xác nhận; kiểm tra lại trong transaction ngay khi ghi |
-| FR-05.8 | Sau chốt, lưu snapshot tổng tiền/số buổi/đơn giá/đã thu và thời điểm chốt; từ chối mọi thay đổi làm ảnh hưởng kết quả kỳ đó |
+| FR-05.8 | Khi chốt, lưu snapshot tổng tiền, số buổi, số buổi theo từng mức giá, đã thu và thời điểm chốt. Từ chối mọi thay đổi ảnh hưởng kết quả kỳ đó |
 | FR-05.9 | Khóa theo đúng học sinh/lớp/tháng; không khóa cả buổi, cả lớp hoặc toàn bộ tài khoản |
 
 #### 8.6.2. Điều kiện chốt
@@ -334,7 +338,7 @@ Không lưu riêng trạng thái tiền nếu có thể tính từ tổng để 
 | Thêm Payment vào kỳ đã chốt | Từ chối |
 | Sửa/xóa Payment | Không cung cấp trong MVP |
 | Đổi ngày buổi sang tháng khác hoặc hủy buổi đã diễn ra | Từ chối theo quy tắc lịch |
-| Đổi đơn giá lớp | Không cung cấp sau tạo lớp |
+| Đổi đơn giá lớp | Thêm mốc hợp lệ cho buổi bắt đầu từ thời điểm đổi. Chặn mốc có thể áp giá mới vào buổi cùng lớp đã có điểm danh. Giữ nguyên số tiền đã thu và snapshot |
 | Đổi khoảng tham gia về quá khứ | Không cung cấp |
 | Ngừng học/ngừng lớp hôm nay | Chỉ ảnh hưởng tương lai, giữ lịch sử và kỳ cũ |
 | Đổi tên/số điện thoại | Cho phép; không thay đổi con số tài chính đã chốt |
@@ -344,12 +348,12 @@ Không lưu riêng trạng thái tiền nếu có thể tính từ tổng để 
 
 1. Viết một hàm/truy vấn tổng hợp dùng chung cho danh sách, chi tiết, Trang chủ và SMS.
 2. Tạo Invoice header duy nhất khi cần; kỳ OPEN đọc tổng động, kỳ LOCKED đọc snapshot. Không duy trì nhiều bản sao tổng tiền cho kỳ mở.
-3. Làm chi tiết kỳ: danh sách buổi, lịch sử thu, tổng/đã thu/còn thiếu và nhãn khóa.
+3. Làm chi tiết kỳ gồm danh sách buổi với đơn giá áp dụng, lịch sử thu, tổng/đã thu/còn thiếu và nhãn khóa. Đối với kỳ đã chốt, hiển thị tổng và số buổi theo từng mức giá từ snapshot.
 4. Viết `recordPayment` có mã thao tác UUID ổn định trong một lần submit; kiểm tra và insert trong cùng transaction.
 5. Viết `closeInvoice` kiểm tra toàn bộ điều kiện và ghi snapshot trong cùng transaction.
 6. Thử gọi service trực tiếp để chứng minh khóa không chỉ là vô hiệu hóa nút trên UI.
 
-**Hoàn thành khi:** Vượt qua ví dụ tiền tại mục 15.2, thanh toán nhiều lần, chống thu dư/lưu hai lần và khóa đúng phạm vi. Test T-12–T-20.
+**Hoàn thành khi:** Vượt qua các ví dụ tiền tại mục 15.2, thanh toán nhiều lần, chống thu dư/lưu hai lần và khóa đúng phạm vi. Test T-12–T-20 và phần tính/chốt kỳ của T-27.
 
 ### 8.7. M6 — Trang chủ, nhắc lịch và SMS
 
@@ -424,12 +428,12 @@ Các mốc hiệu năng là mục tiêu kiểm thử cho bộ dữ liệu và th
 | UI-02 Trang chủ | Lịch hôm nay, cần điểm danh, lớp hoạt động, tổng quan học phí tháng và banner kiểm tra lịch tuần |
 | UI-03 Danh sách lớp | Danh sách/bộ lọc hoạt động, nút tạo lớp; empty state có nút tạo |
 | UI-04 Form lớp | Tên/môn/đơn giá/mô tả + danh sách khung thứ/giờ; ít nhất một khung trước khi lưu |
-| UI-05 Chi tiết lớp | 3 tab: Học sinh, Lịch, Học phí; nhãn ngừng hoạt động nếu có |
+| UI-05 Chi tiết lớp | Ba tab Học sinh, Lịch và Học phí. Hiện giá đang áp dụng và thao tác Đổi đơn giá ở lớp hoạt động, hoặc nhãn ngừng hoạt động và giá chỉ xem ở lớp đã ngừng |
 | UI-06 Hồ sơ / Thêm học sinh | Form hồ sơ; chọn tạo mới/chọn có sẵn; xác nhận Ngừng học ở lớp này |
 | UI-07 Lịch tuần | Nút tuần trước/tuần sau, lọc lớp, nhóm buổi theo ngày; dùng danh sách, không làm lịch lưới kéo thả |
 | UI-08 Điểm danh | Ngày/giờ/lớp, các dòng có mặt/vắng, nhãn khóa, nút Lưu và số dòng còn thiếu |
 | UI-09 Học phí tháng | Chọn tháng, danh sách học sinh và 3 con số tổng/đã thu/còn thiếu |
-| UI-10 Chi tiết kỳ | Số buổi, danh sách buổi, lịch sử thu, tổng tiền, Ghi nhận thanh toán, Chốt, Gửi thông báo |
+| UI-10 Chi tiết kỳ | Số buổi, danh sách buổi kèm đơn giá áp dụng, lịch sử thu, tổng tiền, Ghi nhận thanh toán, Chốt, Gửi thông báo. Kỳ đã chốt hiển thị số buổi theo từng mức giá từ snapshot |
 | UI-11 Tài khoản | Tên gia sư, tên đăng nhập, giải thích dữ liệu cục bộ và Đăng xuất |
 
 Form thanh toán và xác nhận chốt dùng Dialog/BottomSheet, không bắt buộc màn hình riêng. Form thông thường hỏi bỏ thay đổi khi Back nếu người dùng đã nhập mà chưa lưu.
@@ -452,7 +456,7 @@ Không có HTTP API. Các thao tác dưới đây là hàm nội bộ, tên có 
 | Thao tác | Trách nhiệm bắt buộc |
 | --- | --- |
 | `register / login / logout` | Xác thực cục bộ và cập nhật phiên |
-| `createClassWithSchedule` | Lưu lớp + khung mẫu nguyên tử |
+| `createClassWithSchedule / changeClassFee` | Tạo lớp, khung mẫu và mốc giá đầu trong một transaction. Đổi giá chỉ thêm mốc sau khi kiểm phiên, owner, trạng thái lớp, giá hợp lệ và thời điểm so với lịch đã điểm danh |
 | `addStudentToClass / stopEnrollment` | Kiểm tra owner, trùng quan hệ và thời điểm hiệu lực |
 | `ensureWeeks / updateWeekSchedule / updateSession` | Sinh không trùng; bảo toàn quá khứ; áp dụng đúng phạm vi |
 | `getSessionRoster / saveAttendance` | Roster theo thời gian; khóa và kiểm tra tổng sau sửa |
@@ -466,19 +470,20 @@ ID tài khoản phải lấy từ session đáng tin cậy, không tin `ownerId`
 
 ### 11.1. Entities Room đề xuất
 
-Đây là mô hình tối thiểu cho các quy tắc đã chọn; chưa thêm bảng phụ huynh, ngân hàng, báo cáo hoặc lịch sử phiên bản.
+Mô hình này lưu lịch sử đơn giá bằng `ClassFeeRate` và giữ một mẫu lịch hiện hành cho mỗi lớp.
 
 | Entity | Trường chính | Ràng buộc / ghi chú |
 | --- | --- | --- |
 | `User` | `id`, `displayName`, `usernameNormalized`, `passwordHash`, `passwordSalt`, `hashAlgorithm`, `hashIterations`, `createdAt` | Username unique trên thiết bị; không có plaintext password |
-| `TutorClass` | `id`, `ownerId`, `name`, `subject`, `feePerSession`, `description?`, `createdAt`, `archivedAt?` | Owner → User; phí bất biến sau tạo |
+| `TutorClass` | `id`, `ownerId`, `name`, `subject`, `description?`, `createdAt`, `archivedAt?` | Owner → User; đơn giá đọc từ lịch sử của lớp |
+| `ClassFeeRate` | `id`, `ownerId`, `classId`, `effectiveFrom`, `feePerSession` | Unique `(ownerId, classId, effectiveFrom)`. Giá đầu có `effectiveFrom = createdAt` của lớp. Chỉ thêm mốc mới, các mốc cũ là dữ liệu lịch sử |
 | `Student` | `id`, `ownerId`, `fullName`, `birthDate?`, `phone?`, `parentName?`, `parentPhone?`, `note?`, `createdAt` | Một hồ sơ được dùng ở nhiều lớp cùng owner |
 | `Enrollment` | `id`, `ownerId`, `classId`, `studentId`, `joinedAt`, `leftAt?` | Unique `(ownerId, classId, studentId)`; không hard delete |
 | `ScheduleSlot` | `id`, `ownerId`, `classId`, `dayOfWeek`, `startMinute`, `endMinute` | Mẫu tuần hiện tại; thứ 1–7, phút 0–1439; kiểm tra giao nhau ở service |
 | `ClassWeek` | `id`, `ownerId`, `classId`, `weekStartDate`, `createdAt` | Unique `(ownerId, classId, weekStartDate)`; marker ngăn sinh lại lịch đã sửa/hủy |
 | `Session` | `id`, `ownerId`, `classId`, `classWeekId`, `startAt`, `endAt`, `cancelledAt?` | Ngày/tháng tính theo múi giờ nghiệp vụ; giữ Session đã hủy |
 | `Attendance` | `id`, `ownerId`, `sessionId`, `enrollmentId`, `status`, `updatedAt` | Unique `(ownerId, sessionId, enrollmentId)`; chỉ PRESENT/ABSENT |
-| `Invoice` | `id`, `ownerId`, `enrollmentId`, `yearMonth`, `status`, `lockedPresentCount?`, `lockedUnitFee?`, `lockedTotal?`, `lockedPaid?`, `lockedAt?` | Unique `(ownerId, enrollmentId, yearMonth)`; snapshot chỉ có khi LOCKED |
+| `Invoice` | `id`, `ownerId`, `enrollmentId`, `yearMonth`, `status`, `lockedPresentCount?`, `lockedRateBreakdown?`, `lockedTotal?`, `lockedPaid?`, `lockedAt?` | Unique `(ownerId, enrollmentId, yearMonth)`. Snapshot chỉ có khi LOCKED. `lockedRateBreakdown` lưu danh sách cặp đơn giá `Long` và số buổi ở giá đó, danh sách rỗng khi không có buổi tính tiền |
 | `Payment` | `id`, `ownerId`, `invoiceId`, `amount`, `recordedAt`, `note?` | `id` là UUID dùng chống submit lặp; amount > 0; không sửa/xóa |
 
 `ownerId` được lưu lặp có chủ đích để truy vấn/kiểm tra dễ và rõ. Service phải bảo đảm các bản ghi liên kết có cùng owner, Session cùng lớp với Enrollment, Payment cùng owner với Invoice. Chỉ thêm cột owner không tự tạo ra cách ly dữ liệu.
@@ -489,7 +494,7 @@ ID tài khoản phải lấy từ session đáng tin cậy, không tin `ownerId`
 | --- | --- |
 | User 1–n TutorClass / Student | Mọi dữ liệu thuộc một tài khoản |
 | Student n–n TutorClass qua Enrollment | Học sinh nhiều lớp, trạng thái ngừng học theo từng lớp |
-| TutorClass 1–n ScheduleSlot / ClassWeek / Session | Mẫu và buổi cụ thể tách biệt |
+| TutorClass 1–n ScheduleSlot / ClassWeek / Session / ClassFeeRate | Mẫu, buổi cụ thể và lịch sử giá tách biệt |
 | Session n–n Enrollment qua Attendance | Một lần điểm danh mỗi học sinh trong một buổi |
 | Enrollment 1–n Invoice | Một kỳ cho mỗi tháng |
 | Invoice 1–n Payment | Nhiều lần thanh toán cho cùng kỳ |
@@ -505,6 +510,7 @@ Dùng foreign keys để ngăn bản ghi mồ côi; không cascade delete lịch
 - `archivedAt`, `leftAt`, `cancelledAt` được dùng thay xóa cứng.
 - Trạng thái kỳ chỉ chuyển `OPEN → LOCKED`; lần chốt lặp trả trạng thái đã chốt, không ghi snapshot lần hai.
 - Tổng OPEN được tính từ dữ liệu gốc; tổng LOCKED được lấy từ snapshot. Các thao tác ghi bị chặn để nguồn gốc không mâu thuẫn với snapshot.
+- `ClassFeeRate.effectiveFrom` lưu epoch milliseconds. Tổng từ các nhóm giá của snapshot bằng `lockedTotal`. Ghi snapshot và mọi trường liên quan trong cùng transaction, giữ các số tiền ở dạng số nguyên `Long` khi lưu và đọc lại.
 - Session và các khoảng tham gia giữ nguyên sau khi trở thành lịch sử. Sửa tên hồ sơ không nhằm tái tạo tên pháp lý tại thời điểm thu; MVP chỉ cam kết cố định con số và quan hệ tài chính.
 
 ## 12. Quyền, riêng tư và bảo mật
@@ -542,6 +548,8 @@ Xác thực bằng cùng thuật toán và so sánh kết quả bằng hàm so s
 | Học sinh ngừng lớp A nhưng còn lớp B | Lớp B không thay đổi |
 | Lớp ngừng nhưng còn nợ | Xem và thu/chốt kỳ cũ qua bộ lọc lớp ngừng; không mất công nợ trên Trang chủ |
 | Tuần nằm giữa hai tháng | Mỗi buổi thuộc tháng theo ngày bắt đầu, không theo ngày thứ Hai của tuần |
+| Đổi giá giữa tháng hoặc điểm danh bù sau khi đổi | Buổi trước mốc dùng giá cũ, buổi tại/sau mốc dùng giá mới. Kỳ mở cộng các mức giá tương ứng, giữ khoản đã thu và giá trong kỳ đã chốt |
+| Đồng hồ máy lùi về trước hoặc đúng giờ bắt đầu của buổi cùng lớp đã có điểm danh | Từ chối lưu giá mới dù mốc đề xuất vẫn sau mốc giá cuối. Báo kiểm tra ngày giờ và giữ mốc giá, điểm danh, khoản thu và kỳ đã chốt |
 | Sửa lịch sau giờ bắt đầu dù chưa điểm danh | Không cho sửa lịch; cho điểm danh bù |
 | Hủy hết buổi tương lai trong tuần | Tuần vẫn có marker; mở lại app không sinh lại buổi đã hủy |
 | Không mở app nhiều tuần | Tạo bù bằng mẫu cuối cùng đã lưu trước khi cho đổi mẫu; những tuần có marker giữ nguyên |
@@ -560,6 +568,7 @@ Xác thực bằng cùng thuật toán và so sánh kết quả bằng hàm so s
 | --- | --- | --- |
 | Lịch lặp, sửa theo phạm vi và giữ quá khứ tốn thời gian | Cao | Chỉ dùng mẫu hiện tại + Session + ClassWeek; không kéo thả, không sửa quá khứ, không phiên bản mẫu |
 | Khóa kỳ chỉ ở UI, còn service cho sửa | Cao | Một nơi xử lý ghi; kiểm tra khóa trong transaction; test lời gọi trực tiếp |
+| Đổi giá giữa kỳ làm tính lại buổi đã dạy | Cao | Tra mốc đơn giá theo giờ bắt đầu buổi, kiểm mốc bằng clock và lưu phân nhóm theo giá khi chốt |
 | Thu tiền trước khi giảm attendance sinh tiền dư | Cao | Không thu dư; từ chối giảm tổng dưới số đã thu |
 | Chốt khi vẫn có buổi chưa phát sinh | Cao | Chốt tháng đã kết thúc và hoàn tất attendance; dữ liệu tháng trước phục vụ demo |
 | Thông báo không đến đúng phút | Trung bình | WorkManager + danh sách trong app; tách test worker và test lập lịch; không hứa exact alarm |
@@ -585,16 +594,16 @@ Ký hiệu: **U** unit test logic thuần; **I** integration test Room/service; 
 | T-05 | 02.7, 04.2 | Có buổi trước/sau thời điểm ngừng học và tại đúng joinedAt/leftAt | Giữ buổi cũ; nhận khi startAt = joinedAt; loại khi startAt = leftAt hoặc sau đó | U + I |
 | T-06 | 02.7 | Ngừng An ở A, xem B | An vẫn đang học và có mặt trong roster B nếu đủ điều kiện thời gian | I + M |
 | T-07 | 03.1–03.3 | Mẫu 2 buổi/tuần; gọi ensureWeeks 3 lần | Không sinh trùng; khung chồng nhau bị từ chối | U + I |
-| T-08 | 03.4–03.6 | Đổi lịch chỉ tuần này rồi kiểm tra tuần sau | Tuần hiện tại đổi phần tương lai; mẫu/tuần sau giữ nguyên | I + M |
+| T-08 | 03.4–03.6 | Đổi lịch chỉ tuần này rồi kiểm tra tuần sau. Thử đổi mẫu chung khi đang xem tuần cũ hoặc tuần tương lai | Tuần hiện tại đổi phần tương lai, mẫu và tuần sau giữ nguyên. Từ chối đổi mẫu chung từ tuần khác | I + M |
 | T-09 | 03.4–03.8 | Đổi lịch từ tuần này; có một buổi quá khứ và một buổi chỉnh riêng tương lai | Quá khứ giữ nguyên; phần tương lai theo phạm vi mới; các tuần chưa sinh dùng mẫu mới | I + M |
 | T-10 | 03.3, 03.7 | Hủy buổi, mở lại; giả lập không mở app 3 tuần | Buổi hủy không tái sinh; tạo bù không trùng/không mất các tuần đã sửa | I |
 | T-11 | 04.1–04.4 | Mở buổi tương lai; mở buổi đến giờ và chưa chọn đủ trạng thái | Tương lai không lưu; chưa chọn đủ không lưu; không mặc định có mặt | I + M |
 | T-12 | 04.5, 05.1–05.3 | Ví dụ 4 buổi ở mục 15.2; thêm buổi 31/01 và 01/02 được điểm danh bù trong tháng 02 | Tiền đúng; absent/chưa điểm danh không tính; buổi 31/01 vẫn thuộc tháng 01, buổi 01/02 thuộc tháng 02 | U + I |
 | T-13 | 04.5, 05.2 | Khi paid=0, đổi PRESENT ↔ ABSENT ở kỳ mở | Tổng và còn thiếu đổi đúng ngay sau lưu | U + I + M |
-| T-14 | 04.7, 05.5 | Paid=200k, thay đổi làm tổng mới=100k | Lưu bị từ chối; toàn bộ attendance của request giữ nguyên | U + I |
+| T-14 | 04.7, 05.5 | Thử giảm tổng xuống dưới số đã thu. Với hai buổi 100.000đ và 60.000đ đã thu 90.000đ, thử bỏ từng buổi trong hai lần kiểm riêng | Chặn lần làm tổng dưới số đã thu và giữ mọi dòng cũ. Bỏ buổi 60.000đ được phép vì tổng vẫn là 100.000đ | U + I |
 | T-15 | 05.4–05.6 | Tổng 300k; thu 100k rồi 200k | Hai Payment, paid=300k, due=0, status vẫn OPEN | I + M |
 | T-16 | 05.5 | Thu 0/âm/vượt còn thiếu; submit hai lần cùng UUID; hai request khác nhau cùng tranh số dư | Dữ liệu sai bị từ chối; không ghi lặp UUID; không thu vượt tổng | I |
-| T-17 | 05.7 | Thử chốt tháng chưa kết thúc, kỳ còn nợ hoặc thiếu attendance | Từng trường hợp bị chặn với lý do đúng | U + I + M |
+| T-17 | 05.7 | Thử chốt tháng chưa kết thúc, kỳ còn nợ, kỳ thiếu điểm danh và kỳ chỉ phát hiện thiếu điểm danh sau sinh bù | Từng trường hợp bị chặn với lý do đúng. Kỳ thiếu buổi mới sinh vẫn mở | U + I + M |
 | T-18 | 05.7–05.9 | Tháng đã kết thúc, đủ attendance, paid=total; xác nhận chốt rồi mở lại | LOCKED và snapshot đúng, giữ nguyên sau khởi động lại | I + M |
 | T-19 | 04.6, 05.8–05.9 | Gọi service sửa/thêm attendance của A đã khóa, sửa B còn mở cùng buổi, sửa A ở lớp/tháng khác | A kỳ khóa bị từ chối; B/lớp khác/tháng khác hợp lệ vẫn lưu được | I + M |
 | T-20 | 05.7 | Tất cả buổi vắng, total=paid=0, tháng đã kết thúc | Chốt được khi đủ attendance; không cho ghi khoản thu >0 | U + I |
@@ -604,10 +613,11 @@ Ký hiệu: **U** unit test logic thuần; **I** integration test Room/service; 
 | T-24 | 02.8 | Ngừng lớp còn kỳ cũ chưa thu đủ | Hủy buổi tương lai; vẫn xem điểm danh cũ, ghi thu và chốt kỳ cũ được | I + M |
 | T-25 | 06.4–06.5 | Trigger worker tuần/buổi; gọi lặp; đổi/hủy buổi; đổi tài khoản; từ chối quyền | Không nhắc trùng/buổi hủy/tài khoản sai; khi từ chối vẫn dùng app bình thường | I + M |
 | T-26 | 03.2, 06.4 | Lập lịch buổi thật sắp tới, đưa app ra nền trên máy demo | Work được đăng ký đúng giờ/ID; notification mở đúng buổi khi hệ thống cho chạy; app đối soát lại khi mở | M |
+| T-27 | 02.1–02.2, 02.9, 05.1–05.2, 05.8 | Tạo giá 100.000đ rồi đổi thành 120.000đ. Có hai buổi trước mốc, một buổi đúng mốc đã sinh lịch trước. Điểm danh bù và chốt kỳ. Thử đổi giá với đồng hồ lùi vào buổi đã điểm danh | Ba buổi lần lượt tính 100.000đ, 100.000đ và 120.000đ, tổng 320.000đ. Từ chối mốc giờ làm áp giá ngược. Giữ khoản thu và snapshot khi đổi giá tiếp | U + I + M |
 
 ### 15.2. Dữ liệu chuẩn để đối chiếu tiền
 
-Lớp Toán 8, đơn giá **100.000đ/buổi**, tháng đã kết thúc, 4 buổi không hủy và cả hai học sinh tham gia trước buổi đầu.
+Lớp Toán 8 dùng giá **100.000đ/buổi** trong toàn bộ kỳ của kịch bản Demo B. Tháng đã kết thúc, 4 buổi không hủy và cả hai học sinh tham gia trước buổi đầu.
 
 | Học sinh | Buổi 1 | Buổi 2 | Buổi 3 | Buổi 4 | Tổng dự kiến |
 | --- | --- | --- | --- | --- | --- |
@@ -626,11 +636,13 @@ Trình tự kiểm tra bắt buộc:
 8. Mở SMS của An: tổng 300.000đ, đã thu 300.000đ, còn thiếu 0đ.
 9. Thêm lớp Tiếng Anh dùng cùng hồ sơ An: không được kế thừa trạng thái khóa hoặc khoản thu của lớp Toán.
 
+Đối chiếu thêm bằng T-27. Đổi lớp từ 100.000đ sang 120.000đ tại mốc đã ghi. Hai buổi trước mốc và một buổi đúng mốc đều có mặt, tổng **320.000đ**. Nếu đã thu 100.000đ thì còn 220.000đ. Sau khi thu đủ và chốt, snapshot lưu hai buổi ở mức 100.000đ, một buổi ở mức 120.000đ và tổng/đã thu 320.000đ. Đổi giá tiếp ở tháng sau vẫn đọc đúng snapshot này.
+
 ### 15.3. Tự động hóa tối thiểu trong một tuần
 
 Ưu tiên tự động hóa các nhóm có rủi ro làm sai dữ liệu:
 
-1. Công thức học phí, kỳ tháng, total=0 và ràng buộc paid ≤ total: T-12–T-14, T-20.
+1. Công thức học phí, kỳ tháng, total=0, ràng buộc paid ≤ total và biên áp dụng đơn giá: T-12–T-14, T-20, T-27.
 2. Sinh lịch không trùng, giữ quá khứ và giữ buổi hủy: T-07, T-09, T-10.
 3. Roster theo khoảng tham gia, không ảnh hưởng lớp khác: T-05–T-06.
 4. Thu lặp/thu đồng thời và khóa đúng phạm vi: T-16, T-18–T-19.
@@ -656,12 +668,12 @@ Mỗi ngày dành khoảng 60–90 phút cuối để test và sửa lỗi của
 
 | Ngày | Module / thứ tự bước | Kết quả phải có cuối ngày | Kiểm tra trước khi chuyển tiếp |
 | --- | --- | --- | --- |
-| 1 | M0.1 Khởi tạo + navigation → M0.2 schema/DAO → M1.1 password hasher → M1.2 Register/Login/Logout/session | App chạy, tài khoản cục bộ hoạt động, owner-scoped repositories sẵn | Đăng ký/login/logout, username trùng, A/B tách biệt; dữ liệu còn sau mở lại |
-| 2 | M2.1 Lớp + form lịch mẫu → M2.2 hồ sơ → M2.3 chọn học sinh có sẵn → M2.4 ngừng học/ngừng lớp | Tạo lớp với phí/lịch, thêm học sinh dùng chung nhiều lớp | T-04–T-06; chưa làm UI đẹp hoặc màn phụ |
-| 3 | M3.1 ensureWeeks/ClassWeek → M3.2 lịch dạng danh sách → M3.3 sửa tuần 2 phạm vi → M3.4 sửa/hủy buổi | Lịch tự sinh đúng, không trùng, giữ quá khứ | T-07–T-10; dùng clock test để qua tuần/tháng |
-| 4 | M4.1 roster theo thời gian → M4.2 lưu/sửa attendance → M5.1 hàm tổng hợp tiền OPEN | Điểm danh được và thấy đúng học phí tạm tính | T-11–T-14; không đặt công thức riêng trong UI |
-| 5 | M5.2 Payment nhiều lần/chống trùng → M5.3 điều kiện chốt/snapshot → M5.4 kiểm tra khóa mọi đường ghi | Luồng tiền hoàn chỉnh, đúng phạm vi khóa | T-15–T-20, T-23; chạy toàn bộ ví dụ 15.2 |
-| 6 | M6.1 Trang chủ → M6.2 SMS → M6.3 worker/quyền notification → seed debug dữ liệu tháng trước | Tất cả P0 có thể trình diễn cùng nhau | T-21–T-26; kiểm tra trên điện thoại đích |
+| 1 | M0.01–M0.06 công cụ, app, Room và cơ chế owner → M1.01–M1.04 form, đăng ký thật có băm, đăng nhập/phiên và đăng xuất | App chạy, tài khoản cục bộ hoạt động, owner-scoped repositories sẵn | Đăng ký/login/logout, username trùng, A/B tách biệt và dữ liệu còn sau mở lại |
+| 2 | M2.01 lớp, lịch mẫu và giá đầu → M2.02 danh sách lớp và hồ sơ → M2.03 quan hệ tham gia → M2.04 ngừng lớp → M2.05 đổi đơn giá | Tạo lớp, đổi giá theo thời điểm và thêm học sinh dùng chung nhiều lớp | T-04–T-06 và phần ghi mốc giá của T-27 |
+| 3 | M3.01 quy tắc lịch → M3.02 ensureWeeks/ClassWeek → M3.03 lịch dạng danh sách và sửa tuần → M3.04 sửa/hủy từng buổi | Lịch tự sinh đúng, không trùng, giữ quá khứ | T-07–T-10 với clock test để qua tuần/tháng |
+| 4 | M4.01–M4.02 roster và màn điểm danh → M5.01 phép tính theo giờ bắt đầu → M4.03–M4.04 lưu và cập nhật → M5.02a danh sách OPEN | Điểm danh được và thấy đúng học phí tạm tính | T-11–T-14, phần tính tiền của T-27 và phần danh sách trong kiểm hiển thị T-27 |
+| 5 | M5.02b chi tiết kỳ → M5.03 Payment nhiều lần/chống trùng → M5.04 điều kiện chốt/snapshot → M5.05 kiểm tra khóa mọi đường ghi | Luồng tiền hoàn chỉnh, chốt đúng nhiều mức giá và đúng phạm vi khóa | T-15–T-20, T-23, T-27 và đối chiếu tiền ở §15.2. Kiểm phần Trang chủ/SMS của Demo B khi có M6 |
+| 6 | M6.01 Trang chủ → M6.02 SMS → M6.03 worker/quyền notification → M6.04 seed debug và APK demo | Tất cả P0 có thể trình diễn cùng nhau | T-21, T-22, T-25, T-26 và kiểm sao lưu trên APK chạy Demo B |
 | 7 | Chạy checklist → sửa lỗi ưu tiên → nạp lại dữ liệu mẫu → dựng APK ổn định → tập demo | APK cài được, seed tái tạo được, có kết quả QA và kịch bản demo | Không còn lỗi chặn luồng, sai tiền, lọt dữ liệu hoặc vượt khóa |
 
 **Phụ thuộc:** M0 → M1 → M2 → M3 → M4 → M5; M6 dùng kết quả các module trên. Có thể dựng khung UI sớm nhưng không đánh dấu hoàn thành bằng dữ liệu hard-code.
@@ -675,6 +687,7 @@ Trong debug build có nút/công cụ **Nạp dữ liệu mẫu** cho tài kho�
 - Chỉ tạo các lớp mẫu được gắn khóa seed riêng; gọi lại không tạo trùng và không sửa lớp do người dùng tạo.
 - Tạo một lớp tháng trước, hai học sinh, bốn buổi đã qua như mục 15.2; buổi 4 chưa điểm danh để trình diễn thao tác lưu và tăng tiền.
 - Tạo thời điểm lớp/học sinh tham gia trước buổi đầu; không tạo attendance khi học sinh chưa thuộc lớp.
+- Tạo giá đầu tại thời điểm tạo lớp mẫu. Giữ các mốc giá khi nạp lại seed, kể cả giá gia sư đã đổi sau khi nạp.
 - Có một lớp khác dùng cùng An để chứng minh hồ sơ nhiều lớp và phạm vi khóa.
 - Tạo lịch tuần hiện tại có buổi sắp tới cho test sửa lịch/thông báo.
 - Không chứa số phụ huynh thật; khi test mở SMS dùng số thử nghiệm hoặc số của người demo và dừng ở trình soạn.
@@ -689,25 +702,26 @@ Phải nói rõ dữ liệu tháng trước được tạo sẵn để không ch
 ### 16.4. Definition of Done của toàn MVP
 
 - [ ] APK cài và mở được trên điện thoại/emulator đã chọn.
-- [ ] Tất cả FR P0 có hành vi thật và các T-01–T-26 có kết quả ghi nhận.
+- [ ] Tất cả FR P0 có hành vi thật và các T-01–T-27 có kết quả ghi nhận.
 - [ ] Chạy trọn ví dụ tính tiền mục 15.2 đúng số.
 - [ ] Kiểm tra khóa qua UI và integration test service đều đạt.
 - [ ] Không có tài khoản nào đọc/ghi được dữ liệu tài khoản khác.
 - [ ] Đóng/mở app không mất dữ liệu đã commit.
 - [ ] Từ chối notification hoặc không có SMS app không gây crash.
 - [ ] Có dữ liệu mẫu tháng trước và tập được kịch bản A/B.
-- [ ] Các giới hạn về tháng chốt, đơn giá cố định và không hoàn tiền được hiển thị/ghi rõ.
+- [ ] Điều kiện chốt tháng đã kết thúc, thời điểm hiệu lực khi đổi giá và giới hạn sửa/xóa/hoàn khoản thu được hiển thị hoặc ghi rõ.
 - [ ] Không còn lỗi mức nghiêm trọng: sai tiền, mất dữ liệu, chốt khi chưa đủ điều kiện, sửa được dữ liệu khóa hoặc lọt dữ liệu tài khoản.
 
 ## 17. Câu hỏi mở
 
-Không có câu hỏi chặn việc dùng bản spec này để lập plan nếu chấp nhận các giả định tại mục 6. Ba quyết định dưới đây cần xác nhận trước khi triển khai nếu kỳ vọng khác:
+Các quyết định dưới đây đã được dùng để lập kế hoạch. Xác nhận lại trước khi triển khai nếu kỳ vọng thay đổi.
 
 | Câu hỏi | Mặc định trong spec | Mức ảnh hưởng |
 | --- | --- | --- |
 | Có cần chốt ngay trong tháng chưa kết thúc không? | Không; chỉ chốt tháng đã kết thúc | Không chặn theo mặc định. Nếu Có, phải thiết kế thời điểm kết thúc kỳ hoặc xử lý buổi tương lai; không chỉ bỏ kiểm tra ngày |
 | Ngừng học là ngừng một lớp hay toàn bộ lớp? | Một lớp tại một thời điểm | Không chặn theo mặc định. UI ghi rõ tên lớp khi xác nhận |
-| Có cần đổi đơn giá hoặc sửa khoản thanh toán đã nhập không? | Không trong MVP | Không chặn theo mặc định. Nếu Có sẽ phát sinh version giá/điều chỉnh sổ thu và cần tăng phạm vi |
+| Có được đổi đơn giá sau khi tạo lớp không? | Có. Giá mới áp dụng cho buổi bắt đầu từ lúc xác nhận đổi giá thành công | Một kỳ có thể có nhiều mức giá, lịch sử và khoản đã chốt được giữ nguyên |
+| Có được sửa hoặc xóa khoản thanh toán đã lưu không? | Không trong MVP | Mỗi lần thu được lưu riêng và bất biến |
 
 Múi giờ, Android tối thiểu và khối lượng thời gian làm việc là giả định kỹ thuật có thể điều chỉnh trước ngày 1. Spec không mặc định có backend hoặc cơ chế khôi phục từ xa.
 
