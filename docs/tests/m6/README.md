@@ -8,7 +8,7 @@
 | --- | --- |
 | [T-21](t-21.md) | Đối chiếu Trang chủ với dữ liệu nghiệp vụ |
 | [T-22](t-22.md) | Mở SMS đúng số và đúng nội dung |
-| [T-25](t-25.md) | Quyền và điều kiện nhắc lịch |
+| [T-25](t-25.md) | Quyền/điều kiện nhắc, hai tuần liên tiếp và khóa owner + weekStart |
 | [T-26](t-26.md) | Quan sát thông báo mở đúng buổi thật |
 
 ## Ca bổ sung

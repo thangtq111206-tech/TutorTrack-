@@ -7,7 +7,7 @@
 | Ca | Nội dung |
 | --- | --- |
 | [T-02](t-02.md) | Lưu dữ liệu và hoàn tác khi lỗi |
-| [T-23](t-23.md) | Cách ly dữ liệu giữa các tài khoản |
+| [T-23](t-23.md) | Cách ly năm nhóm ID; M0 kiểm đường đã có, M2 kiểm Student, M5/QA kiểm đủ |
 
 ## Ca bổ sung
 

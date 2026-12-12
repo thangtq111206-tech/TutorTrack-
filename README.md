@@ -4,7 +4,7 @@ TutorTrack là dự án ứng dụng Android chạy ngoại tuyến để gia s�
 
 Gia sư có thể đổi đơn giá của lớp đang hoạt động. Giá mới áp dụng cho buổi bắt đầu từ lúc xác nhận, còn các buổi bắt đầu trước mốc đó giữ giá cũ. Nếu giờ máy có thể khiến giá mới áp ngược vào buổi đã điểm danh, TutorTrack nhắc kiểm tra ngày giờ và giữ giá hiện tại.
 
-Xem [36 frame thiết kế UI](docs/ui/README.md) để tra màn hình, trạng thái và bước triển khai tương ứng.
+Xem [51 frame thiết kế UI](docs/ui/README.md) để tra màn hình, trạng thái và bước triển khai tương ứng, gồm các trạng thái học phí, điều kiện chốt và lỗi thao tác.
 
 ## Cấu trúc đã có trong kho
 
@@ -33,7 +33,8 @@ TutorTrack-/
 │       ├── m1/ … m6/             Các module kiểm thử còn lại, mỗi ca một file
 │       └── nghiem-thu/           Kiểm thử nghiệm thu và kịch bản demo
 └── evidence/                    Kết quả kiểm tra thực tế
-    └── thiet-lap-context.md      Kết quả rà soát bộ tài liệu hiện tại
+    ├── thiet-lap-context.md      Lịch sử thiết lập và tổ chức tài liệu
+    └── ra-soat-plan-test-ui-2026-12-12.md  Kết quả sửa, rà plan/test/UI và giới hạn kiểm chứng
 ```
 
 Mỗi lượt triển khai ứng với một bước được giao. Ví dụ, giao [M0.01](plans/modules/m0/m0.01.md) để kiểm bộ công cụ và thiết bị. Sau khi bàn giao kết quả, chờ lệnh mới cho [M0.02](plans/modules/m0/m0.02.md).

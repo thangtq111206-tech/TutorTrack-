@@ -19,6 +19,6 @@
 
 ## Điều kiện hoàn tất
 
-APK debug dựng và mở được theo README. KT-M0-01–KT-M0-04, KT-M0-06 và phần Room/service của T-02 đạt. T-23 đạt trên các đường truy cập hiện có. Kiểm T-01 ở M1 khi có đăng nhập/đăng xuất. Ghi phần UI của T-02 và KT-M0-05 cần chạy ở M2.02, rồi kiểm lại T-23 khi M2–M5 có đủ lớp, buổi, Enrollment và Invoice.
+APK debug dựng và mở được theo README. KT-M0-01–KT-M0-04, KT-M0-06 và phần Room/service của T-02 đạt. T-23 đạt trên các đường truy cập hiện có. Kiểm T-01 ở M1 khi có đăng nhập/đăng xuất. Ghi phần UI của T-02 và KT-M0-05 cần chạy ở M2.02. Kiểm nhánh Student thật của T-23 tại M2.02 và chạy đủ năm nhóm class/student/session/enrollment/invoice ở M5.05 cùng QA.02.
 
 Khi có kết quả, ghi bằng chứng vào `evidence/m0.md` và cập nhật [CURRENT.md](../../../CURRENT.md).

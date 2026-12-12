@@ -6,10 +6,11 @@
 
 | Ca | Nội dung |
 | --- | --- |
-| [T-07](t-07.md) | Sinh lịch tuần và kiểm khung giờ |
+| [T-07](t-07.md) | Sinh lịch tuần, lớp tạo giữa tuần/biên createdAt và kiểm khung giờ |
 | [T-08](t-08.md) | Đổi lịch chỉ trong tuần hiện tại |
 | [T-09](t-09.md) | Đổi lịch từ tuần hiện tại trở đi |
 | [T-10](t-10.md) | Giữ buổi hủy và tạo bù tuần bị thiếu |
+| [T-24, lịch sử lớp đã ngừng](../m2/t-24.md#tạo-bù-tuần-lịch-sử-của-lớp-đã-ngừng-ở-m302) | Bù đủ buổi cũ trong khoảng createdAt đến trước archivedAt |
 
 ## Ca bổ sung
 

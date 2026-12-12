@@ -18,7 +18,7 @@
 
 ## Điều kiện hoàn tất
 
-[T-04–T-06, KT-M2-01, KT-M2-02 và phần ngừng lớp của T-24](../../../docs/tests/m2/README.md) đạt. Hoàn tất phần UI của [T-02](../../../docs/tests/m0/t-02.md) và [KT-M0-05](../../../docs/tests/m0/kt-m0-05.md) trên màn lớp thật. Lặp [T-01](../../../docs/tests/m1/t-01.md) để kiểm cách ly tài khoản qua UI. Kiểm T-24 lại với lịch sinh thật ở M3 và thu/chốt kỳ cũ ở M5, rồi mở trình soạn SMS từ kỳ cũ khi M6 có UI.
+[T-04–T-05, KT-M2-01, KT-M2-02, phần M2.03 của T-06 và phần ngừng lớp của T-24](../../../docs/tests/m2/README.md) đạt. Với T-06, chốt phần hộp thoại/fixture/service tại M2, giữ phần roster thật để kiểm ở M4.01–M4.02. Hoàn tất phần UI của [T-02](../../../docs/tests/m0/t-02.md) và [KT-M0-05](../../../docs/tests/m0/kt-m0-05.md) trên màn lớp thật. [Nhánh Student của T-23](../../../docs/tests/m0/t-23.md#hồ-sơ-học-sinh-khác-tài-khoản-ở-m202) đạt qua các đường đọc/sửa/thêm vào lớp; lặp [T-01](../../../docs/tests/m1/t-01.md) để kiểm cách ly tài khoản qua UI. Kiểm T-24 lại với lịch sinh thật ở M3 và thu/chốt kỳ cũ ở M5, rồi mở trình soạn SMS từ kỳ cũ khi M6 có UI.
 
 Phần [ghi mốc giá của T-27](../../../docs/tests/m5/t-27.md#ghi-mốc-giá) đạt ở M2.05. Phần tính học phí và chốt kỳ được kiểm ở M5.
 

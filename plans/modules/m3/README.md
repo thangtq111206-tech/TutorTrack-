@@ -17,6 +17,6 @@
 
 ## Điều kiện hoàn tất
 
-[T-07–T-10 và KT-M3-01–KT-M3-02](../../../docs/tests/m3/README.md) đạt với lịch Room. Tiếp tục kiểm việc gọi lại từ worker bằng [T-25](../../../docs/tests/m6/t-25.md) và [T-26](../../../docs/tests/m6/t-26.md).
+[T-07–T-10 và KT-M3-01–KT-M3-02](../../../docs/tests/m3/README.md) đạt với lịch Room, gồm ca lớp tạo giữa tuần và đúng `createdAt`. Phần [tạo bù tuần lịch sử của lớp đã ngừng trong T-24](../../../docs/tests/m2/t-24.md#tạo-bù-tuần-lịch-sử-của-lớp-đã-ngừng-ở-m302) đạt ở M3.02. Tiếp tục kiểm việc gọi lại từ worker bằng [T-25](../../../docs/tests/m6/t-25.md) và [T-26](../../../docs/tests/m6/t-26.md).
 
 Khi có kết quả, ghi bằng chứng vào `evidence/m3.md` và cập nhật [CURRENT.md](../../../CURRENT.md).

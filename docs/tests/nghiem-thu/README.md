@@ -34,7 +34,7 @@ Xác nhận [KT-M0-04](../m0/kt-m0-04.md) đạt trên APK sẽ bàn giao. Chạ
 | G-02 | [T-12](../m5/t-12.md), [T-13](../m4/t-13.md), [T-27](../m5/t-27.md) và Demo B |
 | G-03 | [T-15](../m5/t-15.md), [T-16](../m5/t-16.md) và Demo B |
 | G-04–G-05 | [T-18](../m5/t-18.md), [T-19](../m5/t-19.md) và [snapshot trong T-27](../m5/t-27.md#chốt-kỳ-và-giữ-lịch-sử) |
-| G-06 | [T-01](../m1/t-01.md) và [T-23](../m0/t-23.md) |
+| G-06 | [T-01](../m1/t-01.md) và đủ năm nhóm class/student/session/enrollment/invoice trong [T-23](../m0/t-23.md) |
 | G-07 | [T-02](../m0/t-02.md), NFR-07 và cài APK demo |
 | G-08 | [T-22](../m6/t-22.md) và Demo B |
 

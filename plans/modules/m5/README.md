@@ -19,6 +19,6 @@
 
 ## Điều kiện hoàn tất
 
-[T-12 và T-15–T-20](../../../docs/tests/m5/README.md), các phần tính/hiển thị/chốt của [T-27](../../../docs/tests/m5/t-27.md), [T-14](../../../docs/tests/m4/t-14.md), [T-23](../../../docs/tests/m0/t-23.md) và phần thu/chốt của [T-24](../../../docs/tests/m2/t-24.md) đạt. Đối chiếu số tiền của [kịch bản B](../../../docs/tests/nghiem-thu/demo-b.md#đối-chiếu-sớm-ở-m5) trong M5.05. Chạy kịch bản đầy đủ tại M6.04.
+[T-12 và T-15–T-20](../../../docs/tests/m5/README.md), các phần tính/hiển thị/chốt của [T-27](../../../docs/tests/m5/t-27.md), [T-14](../../../docs/tests/m4/t-14.md), đủ năm nhóm class/student/session/enrollment/invoice của [T-23](../../../docs/tests/m0/t-23.md) và phần thu/chốt của [T-24](../../../docs/tests/m2/t-24.md) đạt. Đối chiếu số tiền của [kịch bản B](../../../docs/tests/nghiem-thu/demo-b.md#đối-chiếu-sớm-ở-m5) trong M5.05. Chạy kịch bản đầy đủ tại M6.04.
 
 Khi có kết quả, ghi bằng chứng vào `evidence/m5.md` và cập nhật [CURRENT.md](../../../CURRENT.md).

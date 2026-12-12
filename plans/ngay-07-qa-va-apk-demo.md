@@ -16,7 +16,7 @@
 
 - APK chạy trên máy đích. Các luồng nội bộ hoàn thành trong chế độ máy bay. Đóng/mở app giữ dữ liệu đã commit. Từ chối thông báo và thiếu app SMS vẫn dùng được app.
 - Kiểm độ phản hồi mục 9 với 10 lớp, 100 học sinh, 2.000 buổi trên thiết bị demo. Ghi số đo so với mục tiêu khoảng 2 giây và đo băm mật khẩu riêng. Xác nhận bản demo dùng schema ổn định và dữ liệu giả lập.
-- Tất cả FR P0 có hành vi thật và toàn bộ ca T-01–T-27 có kết quả ghi nhận. Đạt đối chiếu tiền mục 15.2 gồm kỳ nhiều mức giá, khóa trên UI và service, cách ly owner qua truy cập ID. Mọi lỗi nghiêm trọng về chặn luồng, sai tiền, mất dữ liệu, chốt sai, vượt khóa hoặc lọt dữ liệu được khắc phục trước khi gọi đạt mục 16.4.
+- Tất cả FR P0 có hành vi thật và toàn bộ ca T-01–T-27 có kết quả ghi nhận. Đạt đối chiếu tiền mục 15.2 gồm kỳ nhiều mức giá, khóa trên UI và service, cách ly owner qua đủ năm nhóm ID class/student/session/enrollment/invoice trong T-23 tại QA.02. Mọi lỗi nghiêm trọng về chặn luồng, sai tiền, mất dữ liệu, chốt sai, vượt khóa hoặc lọt dữ liệu được khắc phục trước khi gọi đạt mục 16.4.
 - Cả hai kịch bản demo chạy được trên đúng APK bàn giao. Điều kiện chốt tháng, thời điểm hiệu lực của giá mới và giới hạn sửa/xóa/hoàn khoản thu được thể hiện hoặc ghi trong tài liệu demo. Khi thiếu bằng chứng hoặc còn ca chưa đạt, ghi cụ thể điều còn thiếu trong báo cáo và [CURRENT.md](../CURRENT.md).
 
 Ghi bằng chứng thực thi vào `evidence/ngay-07-qa-va-apk-demo.md`, dẫn tới APK, seed, báo cáo QA và kịch bản đã chạy.

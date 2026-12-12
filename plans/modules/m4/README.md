@@ -17,6 +17,6 @@
 
 ## Điều kiện hoàn tất
 
-[T-11, T-13, T-14](../../../docs/tests/m4/README.md) đạt và [T-19](../../../docs/tests/m5/t-19.md) đã kiểm nhánh khóa bằng dữ liệu test. Với T-13, ghi phần nguồn dữ liệu ở M4.04 và hoàn tất phần hiển thị ở M5.02a. Lặp T-14 và T-19 với khoản thu và kỳ đã chốt thật ở M5.05.
+[T-11, T-13, T-14](../../../docs/tests/m4/README.md) đạt, gồm rollback insert/update Attendance khi lỗi giữa các dòng của T-11. [T-06](../../../docs/tests/m2/t-06.md#roster-thật-ở-m401m402) đã hoàn tất phần roster thật qua query/UI và [T-19](../../../docs/tests/m5/t-19.md) đã kiểm nhánh khóa bằng dữ liệu test. Với T-13, ghi phần nguồn dữ liệu ở M4.04 và hoàn tất phần hiển thị ở M5.02a; lặp phần số hiển thị sau lỗi của T-11 tại đó. Lặp T-14 và T-19 với khoản thu và kỳ đã chốt thật ở M5.05.
 
 Khi có kết quả, ghi bằng chứng vào `evidence/m4.md` và cập nhật [CURRENT.md](../../../CURRENT.md).
